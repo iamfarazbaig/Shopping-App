@@ -25,3 +25,7 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+
+## Maintained development toolchain
+
+Use Node.js 24 and run `npm ci`, `npm test` (Angular's Vitest runner), `npm run build` and `npm audit --audit-level=low`. The app uses a current Angular build pipeline and Bootstrap 5 with compatibility CSS for existing layout classes. The legacy Karma and unmaintained lint/e2e builders are no longer part of the build graph. The existing component tests now exercise actual module declarations and components.

@@ -1,10 +1,11 @@
+import { AppModule } from "./app.module";
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AppComponent],
+      imports: [AppModule],
     }).compileComponents();
   });
 
@@ -20,12 +21,10 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('Shopping-App');
   });
 
-  it('should render title', () => {
+  it('renders the recipes and shopping list components', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.content span')?.textContent).toContain(
-      'Shopping-App app is running!'
-    );
+    expect(fixture.nativeElement.querySelector('app-recipes')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('app-shopping-list')).toBeTruthy();
   });
 });
